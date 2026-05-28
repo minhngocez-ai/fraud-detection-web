@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.venv/
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dylib
+*.pyd
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Local environment
+pip-wheel-metadata/
+*/pip-wheel-metadata/
+
+# Installed packages
+*.egg-info/
+.eggs/
+
+# Flask uploads / temp
+instance/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection</title>
+</head>
+<body>
+
+    <h1>Nhập dữ liệu giao dịch để dự đoán</h1>
+
+    <p>Nhập giá trị cho các trường dưới đây. Web chỉ cần các input thôi.</p>
+    {% if error %}
+        <p style="color: red;"><strong>{{ error }}</strong></p>
+    {% endif %}
+    <form action="/predict" method="post">
+        {% for feature in features %}
+            <div style="margin-bottom: 8px;">
+                <label for="{{ feature }}">{{ feature }}:</label>
+                <input type="number" step="any" id="{{ feature }}" name="{{ feature }}" required>
+            </div>
+        {% endfor %}
+        <button type="submit">Dự đoán</button>
+    </form>
+
+    {% if result %}
+        <h2>Kết quả dự đoán</h2>
+        <p>Predicted fraud: <strong>{{ result.predicted_fraud }}</strong></p>
+        <p>Probability: <strong>{{ "%.2f" | format(result.predicted_probability) }}</strong></p>
+        <p>Risk level: <strong>{{ result.risk_level }}</strong></p>
+    {% endif %}
+
+</body>
+</html>
